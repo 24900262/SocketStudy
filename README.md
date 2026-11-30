@@ -52,56 +52,35 @@ Socket programming finds applications in various domains, including web developm
 3.	File Transfer Protocol: Protocols like FTP (File Transfer Protocol) utilize socket programming for transferring files between a client and a server.
 4.	Networked Games: Online multiplayer games rely on socket programming to facilitate communication between game clients and servers.
 5.	RPC mechanisms: which allow processes to execute code on a remote server, often use socket programming for communication.
-
-## client.py
+## Client.py
 ```
-
-
 import socket
-
-s = socket.socket()
-s.connect(('localhost', 8000))
-
-print(s.getsockname())
-print(s.recv(1024).decode())
-
-s.send("acknowledgement received from the server".encode())
-
-s.close()
-
-
+from datetime import datetime
+s=socket.socket()
+s.bind(('localhost',8000))
+s.listen(5)
+c,addr=s.accept()
+print("Client Address : ",addr)
+now = datetime.now()
+c.send(now.strftime("%d/%m/%Y %H:%M:%S").encode())
+ack=c.recv(1024).decode()
+if ack:
+ print(ack)
+c.close()
 ```
 ## server.py
 ```
-
 import socket
-
-s = socket.socket()
-s.bind(('localhost', 8000))
-s.listen(1)
-
-print("Server is waiting for connection...")
-
-conn, addr = s.accept()
-print("Client connected:", addr)
-
-conn.send("Hello from the server!".encode())
-
-print(conn.recv(1024).decode())
-
-conn.close()
-s.close()
-
+s=socket.socket()
+s.connect(('localhost',8000))
+print(s.getsockname())
+print(s.recv(1024).decode())
+s.send("acknowledgement recived from the server".encode())
 ```
-## Output
+## output:
+<img width="815" height="418" alt="image" src="https://github.com/user-attachments/assets/d30255d6-0b34-472c-9993-3503b1fbb701" />
 
-# CLIENT :
 
-<img width="701" height="440" alt="image" src="https://github.com/user-attachments/assets/d0bc6afb-dadb-4abd-ba0d-4ae35ffe85f0" />
-
-# SERVER :
-
-<img width="743" height="572" alt="image" src="https://github.com/user-attachments/assets/4efde044-e268-4e74-aec9-ade7d7246faa" />
 
 ## Result:
-Thus the study of Socket Programming Completed Successfully
+Thus the study of Socket Programming Completed Successfullyrogramming Completed Successfully
